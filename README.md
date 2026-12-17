@@ -16,7 +16,7 @@ Repository: <https://github.com/brunonlinespace/checksum-finder>
 
 <p align="center">
   <a href="https://github.com/brunonlinespace/checksum-finder">
-    <img src="checksum_finder/screenshots/tui" alt="Checksum Finder" width="400">
+    <img src="checksum_finder/screenshots/tui.png" width="400">
   </a>
 </p>
 
