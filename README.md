@@ -14,6 +14,12 @@ Current release: **0.2.0**
 
 Repository: <https://github.com/brunonlinespace/checksum-finder>
 
+<p align="center">
+  <a href="https://github.com/brunonlinespace/checksum-finder">
+    <img src="checksum_finder/screenshots/tui" alt="Checksum Finder" width="400">
+  </a>
+</p>
+
 ## Overview
 
 Checksum Finder starts from a known checksum, a reference file, or ordinary filename and attribute criteria. A live search examines user-selected directories directly; a catalogue search retrieves previously indexed observations without reading the corresponding file contents again. Registered storage can remain searchable when disconnected.
