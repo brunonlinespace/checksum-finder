@@ -10,7 +10,7 @@
 
 Checksum Finder is a standalone, offline file discovery utility for locating files by MD5, SHA-1, SHA-256 or SHA-512, with live filesystem searches and a persistent SQLite catalogue.
 
-Current release: **0.2.0** — GUI candidate
+Current release: **0.2.0**
 
 Repository: <https://github.com/brunonlinespace/checksum-finder>
 
@@ -233,10 +233,14 @@ Version 0.2.0 adds the optional graphical frontend without changing the protecte
 
 ## License
 
-A redistribution licence has not yet been selected. See [`LICENSE`](LICENSE). No GPL or other licence is asserted by this README.
+GNU General Public License v3.0 or later. See [`LICENSE`](LICENSE).
+
+Copyright @ 2026 Bruno G. Machado ([brunonlinespace](https://github.com/brunonlinespace)).
 
 ## Links
 
 - Repository: <https://github.com/brunonlinespace/checksum-finder>
 - Issues: <https://github.com/brunonlinespace/checksum-finder/issues>
 - Publisher: <https://github.com/brunonlinespace>
+- Suite Pythoine: <https://github.com/pythoine>
+- LinSpectacles: <https://github.com/linspectacles>
