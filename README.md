@@ -12,14 +12,14 @@ Checksum Finder is a standalone, offline file discovery utility for locating fil
 
 Current release: **0.2.0**
 
+Repository: <https://github.com/brunonlinespace/checksum-finder>
+
 <p align="center">
   <a href="https://github.com/brunonlinespace/checksum-finder">
     <img src="checksum_finder/screenshots/tui.png" alt="Checksum Finder TUI" width="400">
     <img src="checksum_finder/screenshots/gui.png" alt="Checksum Finder GUI" width="400">
     </a>
 </p>
-
-Repository: <https://github.com/brunonlinespace/checksum-finder>
 
 ## Overview
 
