@@ -1,0 +1,445 @@
+.TH CHECKSUM-FINDER 1 "December 2026" "Checksum Finder 0.2.0" "User Commands"
+.SH NAME
+checksum-finder \- find files by MD5, SHA-1, SHA-256, SHA-512, name or attributes
+.SH SYNOPSIS
+.B python3 main.py
+.RI [ \-\-tui | \-\-terminal ]
+.br
+.B python3 main.py search
+.RI [ options ]
+.br
+.B python3 main.py catalogue
+.RI { search | info | export }
+.RI [ options ]
+.br
+.B python3 main.py hash
+.IR file ...
+.RI [ \-\-algorithm\ algorithm ]
+.br
+.B python3 main.py index
+.RI { \-\-all | \-\-location\ label }
+.RI [ options ]
+.br
+.B python3 main.py duplicates
+.RI [ options ]
+.br
+.B python3 main.py roots
+.I action
+.RI [ options ]
+.br
+.B python3 main.py db
+.I action
+.RI [ options ]
+.br
+.B python3 main.py config
+.I action
+.RI [ options ]
+.SH DESCRIPTION
+Checksum Finder is an offline file discovery application. It searches files
+by a known checksum, a reference file, a filename or other attributes.
+Live searches traverse actual directories. Catalogue searches query a
+persistent SQLite inventory of previously indexed files. The latter can
+include disconnected storage without reading file contents again.
+.PP
+Run commands from the extracted application directory. This release has
+no installed checksum-finder executable. Python 3.10 or later is required.
+On Windows, substitute the appropriate Python launcher (for example, py)
+and local paths. The full-screen interface requires a compatible curses
+terminal; otherwise the numbered menu is used. No database is required
+for live searches. Files being searched are not modified by the search engine.
+.SH INTERACTIVE USE
+With no arguments, the application opens its full-screen terminal interface
+when supported. The portable desktop or CMD launcher can open it without
+first opening a terminal manually. The minimum terminal size is 60 columns
+by 12 rows. The numbered interface can be requested with
+.BR \-\-terminal .
+.SS Tabs
+.IP "1 Checksum" 18
+Search by a complete hexadecimal checksum. The algorithm is detected by length.
+.IP "2 Manual" 18
+Partial or exact filename, wildcard, extension or advanced combined filters.
+.IP "3 Reference" 18
+Find copies of an accessible reference file by SHA-256 and size.
+.IP "4 Duplicates" 18
+Browse catalogue groups with matching SHA-256 and size.
+.IP "5 Catalogue" 18
+Register locations, initialise or select the database, index, export and maintain it.
+.IP "6 Configuration" 18
+View or edit preferences, calculate checksums for a file and view About.
+.SS Navigation
+In browsing mode use digits 1 through 6, Tab or Shift-Tab to switch tabs.
+Use Up/Down, Page Up/Down and Home/End to select results or operations.
+S or Right opens a search workspace. Enter opens a selected operation or
+file actions. In an editable workspace, Up/Down selects fields and Enter
+edits them. F5 submits the form, or select the final action row and press
+Enter. Inside a text edit, Enter accepts, Esc discards, and Ctrl-U clears.
+Leave the form with Esc or Left before switching tabs. In choice lists,
+Enter selects or toggles items; finish multi-selection with Done.
+.PP
+R repeats the last submitted search (Catalogue: open indexing).
+V freshly verifies a selected file, E exports displayed results,
+O sorts file results, ! displays search errors, and [ or ] scrolls details.
+Esc returns from duplicate members to the group list. Q quits in browsing
+mode. Ctrl-C interrupts a running operation. Existing tab results and
+search drafts are retained during the session.
+.SS First catalogue
+Select tab 5. Choose Initialise database, enter a new database path,
+press F5 and confirm. Choose Register location, enter a directory and
+optional label, then F5. Choose Index / refresh, retain Incremental
+refresh and All files, select algorithms, then F5. An empty storage
+selection means all registered locations. View Catalogue information
+for counts. Select tab 1, press S, enter a known checksum, set Search mode
+to Catalogue and press F5. Use V to freshly check a selected match.
+.SH SEARCH COMMANDS
+.SS search
+Live filesystem search. Supply one or more
+.B \-\-root
+options, or configure default directories. Filename-only searches do not
+read file contents unless verification is explicitly requested.
+.TP
+.BI \-\-root " DIR"
+Directory to search; repeat for multiple directories.
+.TP
+.BI \-\-workers " N"
+Hashing workers, 1 through 16. Default from configuration (initially 4).
+.TP
+.BR \-\-recursive , " " \-\-non-recursive
+Override live traversal preference.
+.TP
+.BI \-\-exclude " PATTERN"
+Additional exclusion pattern; repeatable.
+.TP
+.B \-\-progress
+Report progress to standard error.
+.TP
+.BI \-\-file-types " EXTENSIONS"
+Comma-separated filename endings, such as .zip,.tar.gz. Case insensitive.
+.TP
+.B \-\-all-types
+Override configured file-type restrictions.
+.SS catalogue search
+Search a selected SQLite catalogue. No rehashing by default.
+.TP
+.BI \-\-location " LABEL"
+Restrict to a registered location; repeatable. Omit for all.
+.TP
+.B \-\-include-missing
+Include records previously marked missing. Offline records are otherwise
+eligible unless excluded by search criteria.
+.SS Common search options
+The following options are accepted by both search commands. Criteria
+combine with logical AND. Omitted criteria do not restrict results.
+.TP
+.BI \-\-checksum " HEX"
+Match a valid 32 (MD5), 40 (SHA-1), 64 (SHA-256), or 128 (SHA-512)
+hexadecimal-character digest. Uppercase accepted. The legacy spelling
+.B \-\-sha
+is equivalent. A digest must not include a filename.
+.TP
+.BI \-\-file " FILE"
+Calculate the reference file's SHA-256 and size and match candidates.
+Cannot be combined with a checksum or exact size criterion.
+.TP
+.BI \-\-name " TEXT"
+Match a substring of the filename. Add
+.B \-\-exact
+for exact filename matching.
+.TP
+.BI \-\-glob " PATTERN"
+Match a filename wildcard; quote the pattern in a shell.
+.TP
+.BI \-\-ext " EXT"
+Match the final filename suffix. Use a wildcard for compound suffixes.
+.TP
+.BI \-\-path-contains " TEXT"
+Match part of the full path.
+.TP
+.BR \-\-size , " " \-\-min-size , " " \-\-max-size " BYTES"
+Exact, minimum or maximum file size in bytes.
+.TP
+.BR \-\-after , " " \-\-before " YYYY-MM-DD"
+Inclusive local-calendar modification date boundaries.
+.TP
+.BR \-\-case-sensitive , " " \-\-ignore-case
+Override case sensitivity of name/path criteria.
+.TP
+.BI \-\-order " ORDER"
+Sort by path, name, size or date.
+.TP
+.B \-\-details
+Print file attributes and available digests, not just paths.
+Catalogue search already prints details.
+.TP
+.B \-\-verify
+Read the matched files and calculate checksums again. Failures are
+reported. This does not update the catalogue or rerun the search predicate;
+inspect the resulting status for changed content.
+.TP
+.BI \-\-export " FILE"
+Export search results to a new file.
+.TP
+.BI \-\-format " FORMAT"
+Select txt, csv, json, manifest (SHA-256), manifest-md5, manifest-sha1
+or manifest-sha512. Search/duplicate export defaults to json.
+.SH HASH
+.B python3 main.py hash
+.IR file ...
+.RB [ \-\-algorithm " ALGORITHM"]
+.PP
+Calculate hashes for one or more files. Algorithm is md5, sha1, sha256,
+sha512 or all. Default is sha256. This command does not register or index files.
+.SH INDEX
+.B python3 main.py index
+.RB { \-\-all " | " \-\-location " LABEL" }
+.RI [ options ]
+.PP
+Index registered directories recursively. Repeat the location option for
+multiple labels. By default, reuse eligible cached checksums and compute
+missing enabled digests. Algorithm selection follows configuration (all
+four initially); the full-screen form also offers per-run selection.
+.TP
+.B \-\-force
+Full checksum recalculation: read every eligible file again even when
+cached attributes match. Still respects exclusions and file-type scope.
+.TP
+.B \-\-progress
+Report progress as available; no guaranteed percentage.
+.TP
+.BI \-\-file-scope " MODE"
+All files (catalogue and hash all eligible files), Selective hashing
+(catalogue all eligible files but hash matching types), or Selective indexing
+(add and hash matching types only; retain existing records). Quote mode names in a shell.
+.TP
+.BI \-\-file-types " EXTENSIONS"
+Comma-separated case-insensitive filename endings, including compounds.
+Without an explicit scope this option selects Selective hashing.
+.PP
+Selective indexing skips new nonmatching files but retains previously
+indexed nonmatching records. Observed metadata may be updated without
+hashing. Unchanged cached digests may remain; known changes invalidate
+stale values. Unobserved nonmatching records are not newly marked missing
+merely because of the filter. To create a catalogue limited to matching
+extensions, initialise a separate new database and index there. Select the
+original database again when needed. No source files are deleted.
+Selective hashing catalogues all eligible files but hashes matching types.
+An interrupted active indexing transaction rolls back; earlier committed
+locations may remain indexed. Skipped counts new nonmatching files not added.
+.SH LOCATIONS
+.TP
+.BR roots " add " DIR " [\-\-label LABEL]"
+Register an existing directory. Overlapping registrations are rejected.
+Registration alone does not index files.
+.TP
+.B roots list
+List registered paths and status.
+.TP
+.B roots status
+Inspect availability and last indexing state.
+.TP
+.BR roots " remove " LABEL " \-\-yes"
+Remove registration and its cached records, not source files.
+.TP
+.BR roots " reconnect " LABEL " NEW_PATH \-\-yes"
+Explicitly reassociate a registration with its intended directory.
+Confirm storage identity yourself; physical drives are not identified
+independently of paths. If directory identity changes, previous observations
+are uncertain until refreshed.
+.SH DUPLICATES
+.B python3 main.py duplicates
+.RI [ options ]
+.PP
+Find groups with matching SHA-256 and size in the catalogue. Missing
+records are excluded. Cached offline observations can be included.
+.TP
+.BI \-\-location " LABEL"
+Restrict to locations; repeatable.
+.TP
+.BI \-\-order " ORDER"
+Sort by copies (default), sha, size or total.
+.TP
+.B \-\-verify
+Freshly verify candidates using SHA-256; report changed or unavailable files.
+.TP
+.BR \-\-export " FILE, " \-\-format " FORMAT"
+Export members, or groups in JSON. Same formats as search.
+.PP
+Logical and redundant logical bytes do not measure physical or recoverable
+storage space. Hard links and deduplication can reduce actual allocation.
+No automatic deletion is offered.
+.SH CATALOGUE EXPORT
+.B python3 main.py catalogue export \-\-export
+.I FILE
+.RI [ options ]
+.PP
+Export all indexed file records independently of search results. It does
+not hash files or require storage to be connected. Includes offline and
+missing records by default. Available options:
+.TP
+.BI \-\-format " FORMAT"
+csv (default), json or txt. TXT is one JSON record per line.
+.TP
+.BI \-\-location " LABEL"
+Restrict export to registered locations; repeatable.
+.TP
+.B \-\-exclude-missing
+Exclude records marked missing.
+.TP
+.B \-\-exclude-offline
+Keep only records from currently available, identity-matching roots.
+Availability is checked at the root, not per file.
+.PP
+Exports contain filename, path, size, modified, sha256, md5, sha1,
+sha512, location, status, last_hashed and availability. Uncalculated
+digests are blank or null. Import CSV text columns as literal text in
+spreadsheet software. An inventory export is not a database backup.
+.SS Filename extensions
+All export operations append the appropriate suffix if absent:
+.csv, .json, .txt, .md5, .sha1, .sha256 or .sha512.
+If a conflicting suffix is supplied, the CLI reports a suggested
+correction; interactive operations ask for confirmation. Correct existing
+suffixes are retained. Destinations must be new files with existing parent
+directories. Files are never silently overwritten.
+.PP
+Checksum manifests are available for search/duplicate exports only.
+Entries without the chosen digest are omitted. Cached digest lists are
+not freshly verified manifests.
+.SH DATABASE MANAGEMENT
+.TP
+.BR db " init \-\-path " FILE " \-\-yes"
+Initialise and select a new SQLite catalogue at an unused path.
+.TP
+.BR db " select \-\-path " FILE
+Select an existing compatible catalogue; check identity.
+.TP
+.BR db " info"
+Display database identity and catalogue statistics.
+Equivalent to
+.BR "catalogue info" .
+.TP
+.BR db " backup \-\-path " FILE
+Create a consistent SQLite backup at a new path.
+.TP
+.BR db " restore \-\-source " BACKUP " \-\-path " NEW_FILE " \-\-yes"
+Restore a backup to a new path. Does not select it automatically.
+.TP
+.B db check
+Check SQLite integrity and schema. Does not verify source files.
+.TP
+.B db optimise
+Compact the catalogue using SQLite VACUUM.
+.SH CONFIGURATION
+.B python3 main.py config show
+.br
+.B python3 main.py config set
+.I KEY JSON_VALUE
+.PP
+Supported keys: workers (1 to 16), roots (array of paths), recursive and
+case_sensitive (booleans), exclude (array of patterns), order (path, name,
+size, date), algorithms (nonempty array drawn from md5, sha1, sha256,
+sha512), file_scope (one of the three index modes), file_extensions
+(array of filename endings). Use proper JSON quoting. In the TUI, choose
+Configuration, Edit preferences and F5 to save typed fields.
+.PP
+The default is four workers, all four algorithms, recursive live search,
+case-insensitive matching, order by path and All files scope.
+Existing search drafts may retain previous preference values.
+.SH FILES
+.TP
+.I ~/.config/brunonlinespace/checksum-finder/config.json
+Default Linux configuration. XDG_CONFIG_HOME overrides the base directory.
+.TP
+.I %APPDATA%\ebrunonlinespace\echecksum-finder\econfig.json
+Windows configuration. Fallback base: ~/AppData/Roaming.
+.TP
+.I sha-finder/config.json
+Legacy sibling configuration imported only if the new file is absent.
+Original preferences remain untouched and are not synchronised.
+.PP
+The SQLite database lives at the user-selected path, not necessarily
+beside configuration. Schema-1 catalogues are readable; the first writable
+connection backs up the old database beside it and migrates to schema 2.
+Refresh to fill missing digests. Older versions need the pre-migration
+backup. Existing 0.0.8 catalogues require no new schema migration.
+.SH INTERPRETING RESULTS
+Cached checksums record past observations, not proof of current contents.
+A fresh verification reads actual file bytes and updates the result display,
+not the database. Refresh the catalogue to persist updated observations.
+A missing digest or a scan error can make a search incomplete even when
+matches are found. Root availability does not establish individual file
+existence. MD5 and SHA-1 are legacy discovery algorithms, not secure
+integrity proofs. Prefer trusted SHA-256 or SHA-512 for verification.
+.SH EXIT STATUS
+.TP
+.B 0
+Success; for searches and duplicate discovery, matches were found.
+.TP
+.B 1
+No matches or duplicate groups.
+.TP
+.B 2
+Invalid parameters, errors or incomplete operation.
+.TP
+.B 130
+Interrupted command-line operation.
+.SH EXAMPLES
+Create and index a new catalogue (choose an unused database filename):
+.PP
+.nf
+python3 main.py db init \-\-path ~/files.sqlite \-\-yes
+python3 main.py roots add ~/Downloads \-\-label Downloads
+python3 main.py index \-\-all \-\-progress
+python3 main.py catalogue info
+.fi
+.PP
+Find an indexed file by checksum (replace DIGEST with actual hex):
+.PP
+.nf
+python3 main.py catalogue search \-\-checksum DIGEST
+.fi
+.PP
+Find copies of a local file and calculate checksums:
+.PP
+.nf
+python3 main.py catalogue search \-\-file ~/original.zip
+python3 main.py hash ~/original.zip \-\-algorithm all
+.fi
+.PP
+Limit hashing to selected extensions:
+.PP
+.nf
+python3 main.py index \-\-all \-\-file-types '.zip,.tar.gz'
+.fi
+.PP
+Export the entire catalogue to ~/inventory.csv:
+.PP
+.nf
+python3 main.py catalogue export \-\-export ~/inventory
+.fi
+.PP
+Back up the database and check it:
+.PP
+.nf
+python3 main.py db backup \-\-path ~/files-backup.sqlite
+python3 main.py db check
+.fi
+.SH LIMITATIONS
+No network access, archive-member inspection, automatic drive monitoring,
+certificate import or duplicate removal. Symlinks, reparse points and
+special entries are skipped. Filesystem safeguards are best effort.
+Search results and exports are memory-resident. Optional desktop and
+clipboard helpers depend on the environment. Native Windows and physical
+removable-storage behaviour have not been fully validated for this release.
+.SH IN-APPLICATION HELP
+Press F1 while browsing or editing a workspace, or select Configuration > Help.
+Choose a chapter and scroll using the arrow or page keys. Escape returns to the
+chapter list, and Escape again resumes the previous screen. The numbered menu
+provides option 14. Print the guide with:
+.B python3 main.py \-\-guide
+.SH SEE ALSO
+Checksum Finder 0.2.0 User Guide, source README, and
+.B python3 main.py COMMAND \-\-help
+.PP
+View this uninstalled manual with:
+.B man \-l checksum_finder/docs/checksum-finder.1
+.SH VERSION
+Documentation for Checksum Finder 0.2.0. Search and indexing behaviour retained from 0.0.9.

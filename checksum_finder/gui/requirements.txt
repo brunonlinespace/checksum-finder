@@ -1,0 +1,2 @@
+# Optional dependency: never required for TUI or CLI.
+PyQt6>=6.4

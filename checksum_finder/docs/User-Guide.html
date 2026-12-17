@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Checksum Finder 0.2.0 — User Guide</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f7f5;color:#192823;font:16px/1.62 system-ui,sans-serif}main{max-width:980px;margin:0 auto;background:#fff;padding:clamp(18px,5vw,64px);border-top:8px solid #187447}h1{font-size:2.2rem;line-height:1.2;margin-top:0;color:#124d33}h2{color:#124d33;border-bottom:1px solid #cedcd1;margin-top:2.6rem;padding-bottom:.35rem;scroll-margin-top:1rem}h3{color:#215c42;margin-top:1.6rem}a{color:#176b43}nav{background:#eef5ef;border-left:4px solid #187447;padding:1rem 1.4rem;margin:1.8rem 0}nav ol{list-style:none;padding:0;columns:2;column-gap:1.5rem}nav li{break-inside:avoid;margin:.3em 0}table{width:100%;border-collapse:collapse;margin:1em 0;display:table;font-size:.92rem}th{text-align:left;background:#e5efe8;color:#173f2b}td,th{padding:.65rem;border-bottom:1px solid #dce4de;vertical-align:top;overflow-wrap:anywhere}tr:nth-child(even) td{background:#f8faf8}code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere;background:#eff3ef;padding:.08em .25em;border-radius:3px}pre{background:#17251e;color:#e7f4e9;padding:1rem;border-radius:5px;overflow:auto;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}li{margin:.32em 0}strong{font-weight:700}@media(max-width:650px){nav ol{columns:1}table{font-size:.82rem}th,td{padding:.4rem}}@media print{body{background:white;font-size:11pt}main{max-width:none;padding:0;border:0}pre{background:#f2f4f2;color:black}h2,h3{break-after:avoid}tr{break-inside:avoid}a{color:black}}</style></head><body><main><h1>Checksum Finder 0.2.0 — User Guide</h1>
+<p><strong>Find files by their contents, not just their names.</strong></p>
+<p>For Linux and Windows · Full-screen terminal interface, numbered-menu fallback and command line · December 2026</p>
+<p>This guide describes the protected 0.1.1 terminal interface retained in 0.2.0. It is not a specification for future features. Examples use Linux paths and <code>python3</code>; on Windows use <code>py</code> and your own paths.</p>
+<p><strong>Help inside the application:</strong> F1 while browsing or editing a workspace, or Configuration → Help. Select a chapter, scroll with arrows or Page Up/Down, and press Esc to return to the chapter list, then Esc again to resume. The numbered menu has option 14. <code>python3 main.py --guide</code> prints the guide.</p><nav aria-label="Contents"><strong>Contents</strong><ol><li><a href="#section-1">1. Start here: what do you want to do?</a></li><li><a href="#section-2">2. Launch and navigate</a></li><li><a href="#section-3">3. Your first indexed search — complete walkthrough</a></li><li><a href="#section-4">4. Choose the right search mode</a></li><li><a href="#section-5">5. Search recipes</a></li><li><a href="#section-6">6. Indexing: choose what to calculate</a></li><li><a href="#section-7">7. Read results correctly</a></li><li><a href="#section-8">8. Catalogue and database operations</a></li><li><a href="#section-9">9. Export what you need</a></li><li><a href="#section-10">10. Configuration and upgrades</a></li><li><a href="#section-11">11. Troubleshooting</a></li><li><a href="#section-12">12. Command-line quick reference</a></li><li><a href="#section-13">13. Scope and limitations</a></li></ol></nav><h2 id="section-1">1. Start here: what do you want to do?</h2>
+<table>
+<thead>
+<tr>
+  <th>I want to…</th>
+  <th>Go to</th>
+  <th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Find a file using a known checksum</td>
+  <td><strong>1 Checksum</strong></td>
+  <td>S, enter checksum, choose Catalogue or Live, F5</td>
+</tr>
+<tr>
+  <td>Find a file whose name I know</td>
+  <td><strong>2 Manual</strong></td>
+  <td>S, choose search type and term, F5</td>
+</tr>
+<tr>
+  <td>Find copies of a file I already have</td>
+  <td><strong>3 Reference</strong></td>
+  <td>S, enter reference file path, F5</td>
+</tr>
+<tr>
+  <td>Find duplicate files across my index</td>
+  <td><strong>4 Duplicates</strong></td>
+  <td>S, choose locations, F5</td>
+</tr>
+<tr>
+  <td>Create, populate or refresh my index</td>
+  <td><strong>5 Catalogue</strong></td>
+  <td>Select the appropriate operation, Enter, edit fields, F5</td>
+</tr>
+<tr>
+  <td>Export my entire file inventory</td>
+  <td><strong>5 Catalogue</strong></td>
+  <td>Export catalogue, choose destination, F5</td>
+</tr>
+<tr>
+  <td>Calculate a checksum for one file</td>
+  <td><strong>6 Configuration</strong></td>
+  <td>Calculate checksums, enter file path, choose algorithm, F5</td>
+</tr>
+<tr><td>Read the help</td><td><strong>F1 or 6 Configuration → Help</strong></td><td>Select a chapter and scroll; Esc returns</td></tr>
+<tr>
+  <td>Change default hashing or search settings</td>
+  <td><strong>6 Configuration</strong></td>
+  <td>Edit preferences, F5 to save</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The golden rule:</strong> in browsing mode, Enter opens an operation or the selected file's actions. Inside a workspace, Enter edits the selected field; F5 executes the entire operation. You can also move to the final action row and press Enter.</p>
+<h2 id="section-2">2. Launch and navigate</h2>
+<p>Extract the ZIP before running the application. Double-click <code>Checksum Finder.desktop</code> on Linux or <code>Checksum Finder.cmd</code> on Windows. Keep the launcher alongside <code>main.py</code>. Some Linux file managers require Allow Launching or marking the desktop file executable/trusted; others may not support portable launchers.</p>
+<p>Alternatively, open a terminal in the extracted directory:</p>
+<pre><code class="language-sh">python3 main.py
+</code></pre>
+<p>Python 3.10 or newer is required. The full-screen interface needs a compatible interactive curses terminal (minimum 60 columns × 12 rows; a larger window is more comfortable). Windows may need optional <code>windows-curses</code> for full-screen operation; the numbered-menu interface works without it. If full-screen startup is unavailable, the application falls back to that menu. You can explicitly request it with <code>python3 main.py --terminal</code>.</p>
+<h3>Understand the screen</h3>
+<pre><code class="language-text"> [1] Checksum [2] Manual [3] Reference [4] Duplicates
+ [5] Catalogue [6] Configuration
+ --------------------------------------------------------
+ Results / operations       | File details / workspace
+                            |
+ &gt; selected item            | Selected file properties,
+   another item             | editable form or last
+   another item             | operation summary
+                            |
+ --------------------------------------------------------
+ Status / notices           | Keyboard shortcuts
+</code></pre>
+<p>The highlighted row is cyan. The selected tab is white. Green labels and dividers frame the interface. The left pane is for browsing results or selecting operations. The right pane shows details, an editable workspace, or the most recent operation summary. It is not a separate page requiring mouse navigation.</p>
+<h3>Three keyboard contexts</h3>
+<table>
+<thead>
+<tr>
+  <th>Key</th>
+  <th>Browsing results / menus</th>
+  <th>Editing a workspace</th>
+  <th>Editing a text field</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>F1</td><td>Open help</td><td>Open help</td><td>Finish or cancel text edit first</td></tr>
+<tr>
+  <td>Up / Down</td>
+  <td>Select row</td>
+  <td>Select field</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>Enter</td>
+  <td>Open operation / file actions</td>
+  <td>Edit field or run action</td>
+  <td>Accept value</td>
+</tr>
+<tr>
+  <td>F5</td>
+  <td>Run search on tabs 1–4</td>
+  <td>Submit whole workspace</td>
+  <td>Accept text first with Enter</td>
+</tr>
+<tr>
+  <td>Esc</td>
+  <td>Return from duplicate members</td>
+  <td>Leave workspace</td>
+  <td>Discard current text edit</td>
+</tr>
+<tr>
+  <td>Left</td>
+  <td>—</td>
+  <td>Leave workspace</td>
+  <td>Move cursor</td>
+</tr>
+<tr>
+  <td>Right</td>
+  <td>Open search or operation</td>
+  <td>—</td>
+  <td>Move cursor</td>
+</tr>
+<tr>
+  <td>Ctrl+U</td>
+  <td>—</td>
+  <td>—</td>
+  <td>Clear text</td>
+</tr>
+<tr>
+  <td>1–6 / Tab / Shift+Tab</td>
+  <td>Switch tabs</td>
+  <td>Leave workspace first</td>
+  <td>Not tab navigation</td>
+</tr>
+<tr>
+  <td>Q</td>
+  <td>Quit</td>
+  <td>Leave workspace first</td>
+  <td>Ordinary text character</td>
+</tr>
+</tbody>
+</table>
+<p>In choice lists, use Up/Down and Enter. In a multi-selection list, Enter toggles the highlighted checkbox; select <strong>Done</strong> to accept the selection. For locations, no selected labels means all registered locations. For algorithms, select at least one. Directory lists use <strong>Add value</strong>, <strong>Remove: …</strong>, and <strong>Done</strong>.</p>
+<p>Other browsing shortcuts: <strong>S</strong> opens search criteria; <strong>R</strong> repeats the last submitted search (in Catalogue, opens indexing); <strong>V</strong> verifies the selected file; <strong>E</strong> exports displayed results; <strong>O</strong> sorts file results; <strong>!</strong> shows search errors; <strong>[</strong> and <strong>]</strong> scroll the right-hand details; Page Up/Down and Home/End navigate long lists. Ctrl+C interrupts a long operation. Esc is for leaving forms or cancelling edits, not stopping an active scan.</p>
+<p>Search drafts and results are retained per tab during the session. After changing a preference, existing drafts may still use the old setting; inspect them before submitting.</p>
+<h2 id="section-3">3. Your first indexed search — complete walkthrough</h2>
+<p>Allow a few minutes for a first test with a small directory. The catalogue database is an inventory, not a folder containing copies of your files.</p>
+<p>For a reproducible Linux example, create a new empty test directory in your home folder using your file manager, or use these commands from a shell (choose a different name if the directory already exists):</p>
+<pre><code class="language-sh">mkdir ~/checksum-demo
+printf abc &gt; ~/checksum-demo/original.txt
+cp ~/checksum-demo/original.txt ~/checksum-demo/renamed.txt
+</code></pre>
+<p>These two files contain the same three bytes, so their SHA-256 is <code>ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</code>. Using your own files works just as well; the expected digest will differ.</p>
+<h3>Step A — Initialise a database (once)</h3>
+<ol>
+<li>Press <strong>5</strong> (Catalogue).</li>
+<li>Highlight <strong>Initialise database</strong>, then Enter.</li>
+<li>Select <strong>New database path</strong>, Enter, type <code>~/checksum-demo.sqlite</code>, Enter.</li>
+<li>Press <strong>F5</strong>. Confirm creation using the choice list.</li>
+<li>Read the operation summary. The new database is now selected and its path is remembered in preferences.</li>
+</ol>
+<p>Use a new filename in an existing directory. If you already have a catalogue you want to use, select <strong>Select database</strong> instead. This example selects a new database; you can switch back to your existing one later without deleting either.</p>
+<h3>Step B — Register a directory</h3>
+<ol>
+<li>In Catalogue, select <strong>Register location</strong>, Enter.</li>
+<li>Enter <code>~/checksum-demo</code> in <strong>Directory path</strong>.</li>
+<li>Enter <code>Demo</code> in <strong>Label (optional)</strong>.</li>
+<li>F5 to register it.</li>
+</ol>
+<p>Registration remembers where the files live. It does not calculate checksums. The location must exist, and it cannot overlap another registered root in this database.</p>
+<h3>Step C — Index it</h3>
+<ol>
+<li>Select <strong>Index / refresh</strong>, Enter.</li>
+<li><strong>Storage locations:</strong> leave the selection empty for all, or select Demo and Done.</li>
+<li><strong>Refresh method:</strong> Incremental refresh.</li>
+<li><strong>Indexing algorithms:</strong> keep all four selected.</li>
+<li><strong>File-type scope:</strong> All files.</li>
+<li>Press F5 and wait for the operation summary.</li>
+</ol>
+<p>For the two-file example, expect two examined and hashed files, assuming nothing else is in the folder. Select <strong>Catalogue information</strong> and Enter to see record counts and algorithm coverage. Press <code>]</code> to scroll the summary if needed.</p>
+<h3>Step D — Find a file by checksum</h3>
+<ol>
+<li>Esc if you are still editing a workspace. Press <strong>1</strong>, then <strong>S</strong>.</li>
+<li>Select <strong>Checksum</strong>, Enter, paste the 64-character digest above, then Enter to accept it. The application recognises SHA-256 automatically.</li>
+<li>Set <strong>Search mode</strong> to Catalogue. Leave <strong>Storage locations</strong> empty (all) or select Demo. Leave <strong>Include missing records</strong> as No.</li>
+<li>F5 to search.</li>
+<li>Two results should appear: <code>original.txt</code> and <code>renamed.txt</code>. Use Up/Down to inspect them. The right pane includes the stored path, size and checksums; <code>]</code> scrolls further down.</li>
+</ol>
+<p>You have now found files using only their contents, without scanning the disk again. Select either result and press V to freshly calculate its checksums; this updates the displayed result, not the database.</p>
+<h3>Step E — Export the entire catalogue</h3>
+<p>Press 5, select <strong>Export catalogue</strong>, Enter. Keep <strong>Format: CSV</strong>, all locations, <strong>Include offline locations: Yes</strong>, and <strong>Include missing records: Yes</strong>. Enter <code>~/checksum-demo-inventory</code> as <strong>Destination file</strong> and F5. The application creates <code>~/checksum-demo-inventory.csv</code> automatically, provided it does not already exist. No rehashing is needed.</p>
+<h2 id="section-4">4. Choose the right search mode</h2>
+<table>
+<thead>
+<tr>
+  <th></th>
+  <th>Live</th>
+  <th>Catalogue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Database required</td>
+  <td>No</td>
+  <td>Yes</td>
+</tr>
+<tr>
+  <td>Source of results</td>
+  <td>Current directory traversal</td>
+  <td>Previously indexed records</td>
+</tr>
+<tr>
+  <td>Known-checksum search</td>
+  <td>Reads eligible file contents</td>
+  <td>Looks up cached digest</td>
+</tr>
+<tr>
+  <td>Manual name search</td>
+  <td>Reads names/attributes, not contents</td>
+  <td>Looks up indexed names/attributes</td>
+</tr>
+<tr>
+  <td>Disconnected storage</td>
+  <td>Cannot search it</td>
+  <td>Can find last recorded paths</td>
+</tr>
+<tr>
+  <td>Newly created files</td>
+  <td>Can find them now</td>
+  <td>Refresh first</td>
+</tr>
+</tbody>
+</table>
+<p>For repeated searches of the same archive, use Catalogue. For a newly connected or unindexed directory, use Live. A reference-file search needs the reference file itself to be accessible in either mode because it computes its SHA-256 and size first.</p>
+<p>In Live mode, set <strong>Directories</strong> (Add value, enter path, Done), <strong>Recursive</strong>, and optional <strong>File extensions (blank = all)</strong>. Blank directories use configured default search directories; if there are none, enter at least one. Catalogue mode instead offers registered <strong>Storage locations</strong> and <strong>Include missing records</strong>. Switching modes changes the visible fields.</p>
+<h2 id="section-5">5. Search recipes</h2>
+<h3>Known checksum — tab 1</h3>
+<p>Press S, enter the full hexadecimal digest, choose mode and location, F5. Whitespace around the value in the TUI is trimmed; do not paste a filename or the entire output line from a checksum program.</p>
+<table>
+<thead>
+<tr>
+  <th>Algorithm</th>
+  <th style="text-align:right">Hex characters</th>
+  <th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>MD5</td>
+  <td style="text-align:right">32</td>
+  <td>Legacy discovery</td>
+</tr>
+<tr>
+  <td>SHA-1</td>
+  <td style="text-align:right">40</td>
+  <td>Legacy discovery</td>
+</tr>
+<tr>
+  <td>SHA-256</td>
+  <td style="text-align:right">64</td>
+  <td>Default for reference and duplicate matching</td>
+</tr>
+<tr>
+  <td>SHA-512</td>
+  <td style="text-align:right">128</td>
+  <td>Additional content identification</td>
+</tr>
+</tbody>
+</table>
+<p>Uppercase hexadecimal is accepted. MD5 and SHA-1 collisions are feasible: a match is not secure proof of identity. For important verification, prefer a trusted SHA-256/SHA-512 digest and freshly calculate it.</p>
+<h3>Name or attributes — tab 2</h3>
+<p>Press S and choose <strong>Search type</strong>. For Partial name, enter <code>Beespector</code>; for Exact name, enter <code>main.py</code>; for Wildcard, use <code>*-source.zip</code>; for Extension, enter <code>.pdf</code> (the ordinary extension filter matches the final suffix only). Use a wildcard such as <code>*.tar.gz</code> for a compound extension.</p>
+<p>Choose <strong>Advanced filters</strong> to combine a checksum, filename contains, wildcard, extension, exact bytes, minimum/maximum bytes, modification dates or path contains. Leave unused fields blank. All filled criteria must match (AND). Sizes are in bytes, not MB. Date inputs use <code>YYYY-MM-DD</code> and inclusive local-calendar boundaries. Set case sensitivity if needed. An entirely blank advanced catalogue search lists eligible indexed records, but the dedicated catalogue export is preferable for exporting everything.</p>
+<h3>Reference file — tab 3</h3>
+<p>Press S, enter the path of a local accessible file, choose Live or Catalogue, then F5. All candidates are matched by SHA-256 and size. Renaming the file does not change its content digest. A catalogue reference search does not require the reference itself to be indexed.</p>
+<h3>Duplicate groups — tab 4</h3>
+<p>Press S, choose locations (empty = all), select group order (copies, sha, size, total) and optionally <strong>Freshly verify candidates</strong>. F5 displays groups of matching SHA-256 and size. Enter opens members; Esc returns to groups. V on a member refreshes that displayed result, not the parent group's snapshot. Missing records are excluded; offline cached observations may appear. Fresh candidate verification checks accessible members and reports unavailable or changed ones.</p>
+<p>Logical/redundant logical bytes are not a promise of recoverable disk space. Hard links, compression, sparse files and filesystem deduplication can differ. Checksum Finder never deletes duplicate files.</p>
+<h2 id="section-6">6. Indexing: choose what to calculate</h2>
+<h3>Refresh method</h3>
+<ul>
+<li><strong>Incremental refresh</strong> is the everyday choice. It discovers new and changed files, fills missing enabled checksums and reuses eligible cached values when filesystem identity and attributes match.</li>
+<li><strong>Full checksum recalculation</strong> (the CLI calls this <code>--force</code>) reads every eligible file again. Use it when you need fresh checksums for all eligible files, not merely a cache refresh. It still respects the selected scope and exclusion rules.</li>
+</ul>
+<p>A cache hit is not cryptographic evidence that a file is unchanged. Metadata checks are a performance optimisation. All selected algorithms are fed from one chunked file read; four digests cost more CPU and catalogue space, not four disk reads.</p>
+<h3>File-type scope</h3>
+<table>
+<thead>
+<tr>
+  <th>Choice</th>
+  <th>New catalogue entries</th>
+  <th>Checksums calculated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>All files</td>
+  <td>All eligible regular files</td>
+  <td>All eligible files</td>
+</tr>
+<tr>
+  <td>Selective hashing</td>
+  <td>All eligible regular files</td>
+  <td>Matching extensions only</td>
+</tr>
+<tr>
+  <td>Selective indexing</td>
+  <td>Matching extensions only</td>
+  <td>Matching extensions only</td>
+</tr>
+</tbody>
+</table>
+<p>Example: for a software release archive, select <strong>Selective hashing</strong> and enter <code>.zip,.exe,.AppImage,.tar.gz</code> under Extensions. You can still find other files by name, but new out-of-scope files have no digest. To add only those archive formats to a new catalogue, select Selective indexing instead. This does not remove previously indexed nonmatching records. If you need a strictly limited inventory, initialise a separate new database, register the directory there and index only the desired extensions; you can select your original database again afterwards.</p>
+<p>File-type matching is case-insensitive and based on filename endings, not file contents. Compound suffixes are supported in this scope field. Existing out-of-scope records are retained; observed metadata may be refreshed without hashing. Unchanged cached digests may remain, but known changes invalidate stale values. Unobserved out-of-scope paths are not newly declared missing merely because of a filter. Selective indexing is not a way to purge the catalogue.</p>
+<p>Under <strong>6 Configuration → Edit preferences</strong>, save default algorithms, scope and extensions with F5. A selection made in Index / refresh applies only to that run. Keep SHA-256 enabled if you use Reference or Duplicates with the catalogue. Indexing is recursive regardless of the live-search recursion preference.</p>
+<h3>Read the progress and summary</h3>
+<table>
+<thead>
+<tr>
+  <th>Counter</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Examined</td>
+  <td>Files considered by the indexing operation</td>
+</tr>
+<tr>
+  <td>Hashed</td>
+  <td>Files whose selected digests were calculated</td>
+</tr>
+<tr>
+  <td>Reused</td>
+  <td>Files whose eligible cached values were reused</td>
+</tr>
+<tr>
+  <td>Not hashed</td>
+  <td>Observed out-of-scope files not hashed on this run; may already have cached digests</td>
+</tr>
+<tr>
+  <td>Skipped</td>
+  <td>New out-of-scope paths not catalogued during selective indexing</td>
+</tr>
+<tr>
+  <td>Errors</td>
+  <td>Inaccessible, unstable or otherwise failed observations</td>
+</tr>
+</tbody>
+</table>
+<p>Progress is reported when counts become available, not as a guaranteed percentage. Large files or slow drives may take time before the next update. Ctrl+C interrupts the active operation; its active transaction rolls back, while earlier successfully committed locations may remain indexed. Refresh again to finish. Read the retained operation summary rather than assuming completion.</p>
+<h2 id="section-7">7. Read results correctly</h2>
+<table>
+<thead>
+<tr>
+  <th>Status / field</th>
+  <th>What it means</th>
+  <th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Freshly verified</td>
+  <td>Contents read during this operation</td>
+  <td>Use the newly calculated digest</td>
+</tr>
+<tr>
+  <td>Cached checksum</td>
+  <td>Digest from a prior index observation</td>
+  <td>V for fresh verification, or refresh index</td>
+</tr>
+<tr>
+  <td>Not hashed / Not calculated</td>
+  <td>No digest recorded for that algorithm</td>
+  <td>Enable algorithm and relevant scope, refresh</td>
+</tr>
+<tr>
+  <td>Missing</td>
+  <td>Path not found in a covering scan</td>
+  <td>Include missing records only for historical discovery</td>
+</tr>
+<tr>
+  <td>Uncertain</td>
+  <td>Scan could not confidently establish current state</td>
+  <td>Reconnect/check permissions and refresh</td>
+</tr>
+<tr>
+  <td>Location unavailable / identity mismatch</td>
+  <td>Registered directory cannot be safely treated as current</td>
+  <td>Inspect Storage locations; reconnect explicitly if appropriate</td>
+</tr>
+</tbody>
+</table>
+<p>Availability in catalogue results describes the registered root, not whether every individual file still exists. A successful root check is not a file verification. <code>Last hashed</code> and <code>Modified (UTC)</code> are distinct timestamps.</p>
+<p>Enter on a selected file offers Properties, Calculate / verify checksums, Find other copies, Copy full path, Copy checksum, Open file, Open containing folder and Export this result. Copy checksum prompts for the algorithm; optional desktop clipboard helpers may be absent, in which case the value is displayed. To see a long digest, use the property dialog or <code>]</code> to scroll details. Opening files/folders uses native desktop facilities and requires explicit selection.</p>
+<p>If verification reports a changed checksum, refresh that file's registered location to update the persistent catalogue. Verification alone does not write the new checksum back into the database. A search may return matches and still be incomplete: use <code>!</code> to inspect errors. In particular, missing algorithm coverage means that zero matches is not proof of absence.</p>
+<h2 id="section-8">8. Catalogue and database operations</h2>
+<p>The database is a SQLite file at a location you choose. The registered paths and digest records are stored there; files themselves are not copied into it. The application opens one selected catalogue at a time.</p>
+<table>
+<thead>
+<tr>
+  <th>Catalogue operation</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Storage locations</td>
+  <td>Inspect labels, paths, current availability and last scan</td>
+</tr>
+<tr>
+  <td>Register location</td>
+  <td>Add accessible directory; does not index</td>
+</tr>
+<tr>
+  <td>Remove registration</td>
+  <td>Remove that location and its cached records; source files untouched</td>
+</tr>
+<tr>
+  <td>Reconnect location</td>
+  <td>Explicitly reassociate the registration with its intended directory</td>
+</tr>
+<tr>
+  <td>Index / refresh</td>
+  <td>Build or update records and checksums</td>
+</tr>
+<tr>
+  <td>Catalogue information</td>
+  <td>Inspect database identity and algorithm coverage</td>
+</tr>
+<tr>
+  <td>Export catalogue</td>
+  <td>Portable inventory in CSV, JSON or TXT</td>
+</tr>
+<tr>
+  <td>Initialise database</td>
+  <td>Create and select a new catalogue</td>
+</tr>
+<tr>
+  <td>Select database</td>
+  <td>Use an existing compatible database</td>
+</tr>
+<tr>
+  <td>Backup database</td>
+  <td>Consistent SQLite copy to a new destination</td>
+</tr>
+<tr>
+  <td>Restore database</td>
+  <td>Restore a backup to a new path, without selecting it</td>
+</tr>
+<tr>
+  <td>Check database</td>
+  <td>Check SQLite integrity/schema, not indexed file contents</td>
+</tr>
+<tr>
+  <td>Optimise database</td>
+  <td>Compact the catalogue using SQLite VACUUM</td>
+</tr>
+</tbody>
+</table>
+<h3>External drives</h3>
+<p>Register a folder while the drive is connected and index it. You can search or export the recorded inventory while the drive is unplugged. To reopen files or refresh checksums, reconnect the intended drive. If its mount path has changed, use <strong>Reconnect location</strong>, select the existing label, enter the new directory and confirm. The application does not automatically identify physical drives. If directory identity changes, old observations are retained as uncertain and a subsequent refresh recalculates eligible files. Confirm the actual drive yourself.</p>
+<h3>Back up and restore</h3>
+<p>Select <strong>Backup database</strong>, enter a new path such as <code>~/catalogue-backup.sqlite</code>, F5. Use <strong>Restore database</strong> with that backup and a different new database path. Confirm, then explicitly <strong>Select database</strong> if you wish to use the restored copy. The database is not an archival copy of the source files. Keep independent backups of the files themselves. CSV is useful for analysis but is not a replacement for SQLite backup; this release has no CSV catalogue import.</p>
+<h2 id="section-9">9. Export what you need</h2>
+<p><strong>Whole inventory:</strong> 5 → Export catalogue. Select CSV (default), JSON or TXT; choose locations, whether to include offline/missing records, and destination. F5. Blank location selection means all; both inclusion flags default to Yes. Works without rehashing and with drives disconnected. Empty inventories can be exported. The operation summary reports count and destination.</p>
+<p><strong>Search results:</strong> E from a results list exports that list. Enter → Export this result exports one selected file. Duplicate group exports can retain grouping in JSON. Search/duplicate exports also offer algorithm-specific checksum manifests. Manifests omit entries lacking the selected digest and may contain cached values, so they are not proof of fresh verification.</p>
+<p>You do not have to type an extension: <code>inventory</code> becomes <code>inventory.csv</code> for CSV, <code>inventory.json</code> for JSON, <code>inventory.txt</code> for TXT, and checksum manifests get <code>.md5</code>, <code>.sha1</code>, <code>.sha256</code> or <code>.sha512</code>. Correct extensions are preserved. A conflicting suffix prompts for correction in interactive use; the CLI reports the suggested filename. Destinations must be new files in existing directories. Existing files are never overwritten.</p>
+<p>The inventory includes filename, path, size (bytes), modification timestamp, sha256, md5, sha1, sha512, location, status, last_hashed and availability. Unknown digests are blank in CSV and null in JSON. TXT is one JSON record per line. Import CSV filenames, paths and checksums as text in spreadsheet software to preserve their exact values and avoid interpreting literal filenames as formulas.</p>
+<h2 id="section-10">10. Configuration and upgrades</h2>
+<table>
+<thead>
+<tr>
+  <th>Setting</th>
+  <th>Default / meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Hashing workers</td>
+  <td>4; range 1–16. More is not always faster on a mechanical drive</td>
+</tr>
+<tr>
+  <td>Default search directories</td>
+  <td>Empty; applies to live search when no directory is supplied</td>
+</tr>
+<tr>
+  <td>Recursive searches</td>
+  <td>Yes; live searches only</td>
+</tr>
+<tr>
+  <td>Case sensitive</td>
+  <td>No</td>
+</tr>
+<tr>
+  <td>Exclusion patterns</td>
+  <td>Empty; apply to indexing and live search</td>
+</tr>
+<tr>
+  <td>Result order</td>
+  <td>path (also name, size, date)</td>
+</tr>
+<tr>
+  <td>Indexing algorithms</td>
+  <td>All four</td>
+</tr>
+<tr>
+  <td>File-type scope</td>
+  <td>All files</td>
+</tr>
+<tr>
+  <td>Extensions</td>
+  <td>Empty</td>
+</tr>
+</tbody>
+</table>
+<p>Settings live in <code>~/.config/brunonlinespace/checksum-finder/config.json</code> on Linux (or <code>$XDG_CONFIG_HOME/brunonlinespace/checksum-finder/config.json</code> when set) and <code>%APPDATA%\brunonlinespace\checksum-finder\config.json</code> on Windows (fallback <code>~/AppData/Roaming</code>). The selected database path and UUID are stored here. The database itself is separate.</p>
+<p>0.0.9 imports the old <code>sha-finder</code> preferences only if the new configuration is absent. The old file remains intact and is not synchronised with subsequent edits. Earlier schema-1 (SHA-256-only) catalogues are readable; the first writable connection backs up the old schema beside the database and adds nullable algorithm columns. Refresh to fill missing digests. Older app versions cannot read the upgraded schema; use the pre-migration backup in the older version. No further schema migration is required for a 0.0.8 catalogue.</p>
+<h2 id="section-11">11. Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+  <th>Symptom</th>
+  <th>Likely reason / remedy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>F5 does nothing while entering text</td>
+  <td>Enter accepts the text first; F5 submits the form. Alternatively select its final action row and Enter.</td>
+</tr>
+<tr>
+  <td>Number keys type characters instead of switching tabs</td>
+  <td>Finish the text edit, Esc out of the workspace, then switch tabs.</td>
+</tr>
+<tr>
+  <td>Cannot see a complete SHA-512 digest</td>
+  <td>Scroll the right pane with <code>]</code>, use Properties or Copy checksum.</td>
+</tr>
+<tr>
+  <td>No database configured</td>
+  <td>Initialise a new database or Select an existing one under Catalogue.</td>
+</tr>
+<tr>
+  <td>Index is empty after registering a folder</td>
+  <td>Run Index / refresh; registration alone does not index.</td>
+</tr>
+<tr>
+  <td>Catalogue returns no matches</td>
+  <td>Verify mode, selected locations, missing-record flag and digest length. Refresh with relevant algorithm and file types enabled; inspect <code>!</code>.</td>
+</tr>
+<tr>
+  <td>Manual search finds file but no checksum</td>
+  <td>It may be unindexed, excluded from hashing or missing that algorithm. V calculates it now; refresh to store it.</td>
+</tr>
+<tr>
+  <td>New file not found in catalogue</td>
+  <td>Index is a snapshot. Run incremental refresh or search Live.</td>
+</tr>
+<tr>
+  <td>Catalogue sees a file but cannot open it</td>
+  <td>Root may be disconnected/replaced, or file moved since indexing. Check location and refresh.</td>
+</tr>
+<tr>
+  <td>Root identity mismatch</td>
+  <td>Verify actual storage, then Reconnect location if it is the intended directory.</td>
+</tr>
+<tr>
+  <td>Cannot register a subfolder</td>
+  <td>Overlapping roots are rejected; use an existing registered parent or a non-overlapping root.</td>
+</tr>
+<tr>
+  <td>Export already exists</td>
+  <td>Choose a different destination; no overwrite. Include a directory path if exporting elsewhere.</td>
+</tr>
+<tr>
+  <td>Database missing / wrong UUID</td>
+  <td>Select the intended existing database, or restore a backup. Do not initialise over it.</td>
+</tr>
+<tr>
+  <td>Terminal too small</td>
+  <td>Enlarge the window; minimum 60 × 12.</td>
+</tr>
+<tr>
+  <td>Desktop launcher blocked or curses unavailable</td>
+  <td>Run <code>python3 main.py --terminal</code> (or <code>py main.py --terminal</code> on Windows).</td>
+</tr>
+<tr>
+  <td>MD5 unavailable on a restricted system</td>
+  <td>Use supported algorithms; security policy may disable legacy algorithms.</td>
+</tr>
+<tr>
+  <td>Scan interrupted</td>
+  <td>Read the summary and refresh again; earlier locations may have committed.</td>
+</tr>
+</tbody>
+</table>
+<p>For script automation, exit code 0 means success (matches for searches), 1 means no matches/groups, 2 means error or incomplete search/scan, 130 means interrupted. Look at diagnostics as well as the exit code. The interactive application handles many operation errors in its status line.</p>
+<h2 id="section-12">12. Command-line quick reference</h2>
+<p>Run these from the extracted source directory. Replace example paths, labels and <code>DIGEST</code> with actual values. Use quotes around paths with spaces or shell wildcards.</p>
+<pre><code class="language-sh"># Help and version
+python3 main.py --help
+python3 main.py search --help
+python3 main.py catalogue export --help
+python3 main.py --version
+
+# Create / select catalogue and register / index
+python3 main.py db init --path ~/files.sqlite --yes
+python3 main.py roots add ~/Downloads --label Downloads
+python3 main.py index --all --progress
+python3 main.py catalogue info
+
+# Find by content or name
+python3 main.py catalogue search --checksum DIGEST
+python3 main.py search --root ~/Downloads --checksum DIGEST --progress
+python3 main.py catalogue search --file ~/original.zip
+python3 main.py catalogue search --name Beespector
+python3 main.py search --root ~/Downloads --glob '*-source.zip' --details
+python3 main.py hash ~/original.zip --algorithm all
+
+# Selective indexing and live checksum search
+python3 main.py index --all --file-scope 'Selective hashing' --file-types '.zip,.exe'
+python3 main.py index --location Downloads --force
+python3 main.py search --root ~/Downloads --checksum DIGEST --file-types '.zip,.tar.gz'
+
+# Duplicate discovery and catalogue export
+python3 main.py duplicates --location Downloads --order total
+python3 main.py catalogue export --export ~/inventory
+python3 main.py catalogue export --location Downloads --exclude-missing --exclude-offline --format json --export ~/downloads
+
+# Maintenance
+python3 main.py roots status
+python3 main.py db backup --path ~/files-backup.sqlite
+python3 main.py db check
+python3 main.py config show
+</code></pre>
+<p>The accompanying <code>checksum-finder.1</code> manual provides the fuller command and option reference. View it on Unix with <code>man -l checksum_finder/docs/checksum-finder.1</code> from the extracted source root.</p>
+<h2 id="section-13">13. Scope and limitations</h2>
+<p>Checksum Finder is offline and non-destructive towards searched files. It does not inspect archive members, automatically monitor drives, delete duplicates, import Tree Verifier certificates, or restore source files from its index. It skips symbolic links, reparse points and special files; filesystem race protection is best effort, not a security sandbox. Results and exports are memory-resident. Native Windows behaviour, physical removable-drive testing, desktop activation and security-restricted hashing remain subject to native validation. The 0.0.9 validation report also records SQLite resource warnings for investigation; the 0.1.0 help and identity changes do not address these warnings.</p>
+<p><strong>Documentation basis:</strong> exact issued <code>checksum-finder-0.0.9-source.zip</code>, SHA-256 <code>8d36fb5eb246235e3067a484589c6bba4687c293601ad85d4359a16238d3b7be</code>. Search and catalogue behaviour retained in 0.1.0; integrated help and identity added.</p>
+</main></body></html>

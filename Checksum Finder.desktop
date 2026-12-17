@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Checksum Finder
+Comment=Find files by checksum
+Icon=utilities-terminal
+Terminal=true
+StartupNotify=false
+Exec=python3 -c "import os,sys,runpy; from pathlib import Path; from urllib.parse import urlsplit,unquote; s=sys.argv[1]; p=Path(unquote(urlsplit(s).path) if s.startswith('file:') else s).resolve().parent; os.chdir(p); sys.path.insert(0,str(p)); sys.argv=[str(p/'main.py')]; runpy.run_path(sys.argv[0],run_name='__main__')" %k
+Categories=Utility;
