@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://github.com/brunonlinespace/checksum-finder">
+    <img src="checksum_finder/logo.webp" alt="Checksum Finder" width="256">
+  </a>
+</p>
+
 # Checksum Finder
 
 **Find files by their contents, not just their names.**
@@ -5,8 +11,6 @@
 Checksum Finder is a standalone, offline file discovery utility for locating files by MD5, SHA-1, SHA-256 or SHA-512, with live filesystem searches and a persistent SQLite catalogue.
 
 Current release: **0.2.0** — GUI candidate
-
-Author / Publisher: **brunonlinespace**
 
 Repository: <https://github.com/brunonlinespace/checksum-finder>
 
@@ -236,9 +240,3 @@ A redistribution licence has not yet been selected. See [`LICENSE`](LICENSE). No
 - Repository: <https://github.com/brunonlinespace/checksum-finder>
 - Issues: <https://github.com/brunonlinespace/checksum-finder/issues>
 - Publisher: <https://github.com/brunonlinespace>
-
-<p align="center">
-  <a href="https://github.com/brunonlinespace/checksum-finder">
-    <img src="checksum_finder/logo.webp" alt="Checksum Finder" width="256">
-  </a>
-</p>
