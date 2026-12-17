@@ -14,13 +14,6 @@ Current release: **0.2.0**
 
 Repository: <https://github.com/brunonlinespace/checksum-finder>
 
-<p align="center">
-  <a href="https://github.com/brunonlinespace/checksum-finder">
-    <img src="checksum_finder/screenshots/tui.png" alt="Checksum Finder TUI" width="400">
-    <img src="checksum_finder/screenshots/gui.png" alt="Checksum Finder GUI" width="400">
-    </a>
-</p>
-
 ## Overview
 
 Checksum Finder starts from a known checksum, a reference file, or ordinary filename and attribute criteria. A live search examines user-selected directories directly; a catalogue search retrieves previously indexed observations without reading the corresponding file contents again. Registered storage can remain searchable when disconnected.
@@ -84,12 +77,6 @@ Duplicate groups use stored SHA-256 and size, excluding records marked missing. 
 
 ## Interface
 
-### Graphical interface (optional)
-
-Launch with `python3 main.py --gui` after installing PyQt6 in the Python environment used to run the application. Choose Checksum, Manual, Reference file or Duplicates in the search selector, enter the query and select Catalogue or Live. Filters exposes the existing shared search form. Use Search or F5 to submit. The results tree and file identity panel display cached and fresh observations distinctly. Catalogue operations are available in the Catalogue menu; exports of selected or complete results are under Search. View provides System, Light and Dark themes and the activity log. F1 opens the shared guide. The GUI runs one operation at a time in a separate process; on POSIX the Cancel button sends SIGINT, while Windows cancellation is not implemented.
-
-See the [graphical quick-start guide](checksum_finder/docs/GUI-GUIDE.md) for the complete first-index workflow.
-
 ### Terminal interface (protected baseline)
 
 The full-screen interface follows a horizontal tab and split-pane arrangement. The left pane presents search results or operations; the right pane displays selected file details, an editable workspace or the last operation summary.
@@ -104,6 +91,24 @@ The full-screen interface follows a horizontal tab and split-pane arrangement. T
 | 6. Configuration | Review/edit preferences, calculate checksums, read help and view About. |
 
 **Enter** opens an operation in browsing mode and edits the selected field inside a workspace. **F5** submits the workspace. Finish a text edit with Enter before submitting. Search drafts and results are retained independently during the session.
+
+<p align="center">
+  <a href="https://github.com/brunonlinespace/checksum-finder">
+    <img src="checksum_finder/screenshots/tui.png" alt="Checksum Finder TUI" width="400">
+    </a>
+</p>
+
+### Graphical interface (optional)
+
+Launch with `python3 main.py --gui` after installing PyQt6 in the Python environment used to run the application. Choose Checksum, Manual, Reference file or Duplicates in the search selector, enter the query and select Catalogue or Live. Filters exposes the existing shared search form. Use Search or F5 to submit. The results tree and file identity panel display cached and fresh observations distinctly. Catalogue operations are available in the Catalogue menu; exports of selected or complete results are under Search. View provides System, Light and Dark themes and the activity log. F1 opens the shared guide. The GUI runs one operation at a time in a separate process; on POSIX the Cancel button sends SIGINT, while Windows cancellation is not implemented.
+
+See the [graphical quick-start guide](checksum_finder/docs/GUI-GUIDE.md) for the complete first-index workflow.
+
+<p align="center">
+  <a href="https://github.com/brunonlinespace/checksum-finder">
+    <img src="checksum_finder/screenshots/gui.png" alt="Checksum Finder GUI" width="400">
+    </a>
+</p>
 
 ## Getting started
 
