@@ -18,7 +18,7 @@ Repository: <https://github.com/brunonlinespace/checksum-finder>
 
 Checksum Finder starts from a known checksum, a reference file, or ordinary filename and attribute criteria. A live search examines user-selected directories directly; a catalogue search retrieves previously indexed observations without reading the corresponding file contents again. Registered storage can remain searchable when disconnected.
 
-The application provides a full-screen terminal interface, a numbered-menu fallback, a command-line interface and an optional graphical frontend, backed by the same search and catalogue engines. The graphical interface is implemented using some of my [Pythoine](https://github.com/pythoine) app concepts as visual reference. The full-screen terminal interface takes its visual inspiration from **[LinSpectacles](https://github.com/linspectacles) TUI**.
+The application provides a full-screen terminal interface, a numbered-menu fallback, a command-line interface and an optional graphical frontend, backed by the same search and catalogue engines. The graphical interface is implemented using some of my **[Pythoine](https://github.com/pythoine)** app concepts as visual reference. The full-screen terminal interface takes its visual inspiration from **[LinSpectacles](https://github.com/linspectacles) TUI**.
 
 Checksum Finder is an independent brunonlinespace utility, not a LinSpectacles applet or a Suite Pythoine component.
 
